@@ -1,67 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="PREVENT-X: Zero-Downtime Virtual Patching and Network Defense Platform">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="PREVENT-X Enterprise SOC Command Topology: RBAC, Attack Paths, Honeypot Trap, GeoIP and Dynamic Block">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#090b18"/>
-      <stop offset="0.55" stop-color="#1d1438"/>
-      <stop offset="1" stop-color="#2a1126"/>
+    <linearGradient id="slateBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12"/>
+      <stop offset="55%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
-    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#60a5fa"/>
-      <stop offset="0.5" stop-color="#c084fc"/>
-      <stop offset="1" stop-color="#fb7185"/>
+    <linearGradient id="cyanAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
     </linearGradient>
-    <clipPath id="card"><rect width="1200" height="360" rx="28"/></clipPath>
+    <radialGradient id="hubHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0b0f19" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="slateClip">
+      <rect width="1200" height="360" rx="20"/>
+    </clipPath>
   </defs>
+
   <style>
-    text { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    .float { animation: float 6s ease-in-out infinite; }
-    .late { animation-delay: -3s; }
-    .ring { transform-origin: 0px 0px; animation: spin 20s linear infinite; }
-    .node { animation: pulse 2.6s ease-in-out infinite; }
-    @keyframes float { 50% { transform: translateY(-10px); } }
-    @keyframes spin { to { transform: rotate(-360deg); } }
-    @keyframes pulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+    .sans { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    .flowDash { stroke-dasharray: 8 6; animation: flow 10s linear infinite; }
+    .nodeGlow { animation: pulse 3s ease-in-out infinite; }
+    @keyframes flow { to { stroke-dashoffset: -140; } }
+    @keyframes pulse { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .float, .ring, .node { animation: none; }
+      .flowDash, .nodeGlow { animation: none; }
     }
   </style>
-  <g clip-path="url(#card)">
-    <rect width="1200" height="360" fill="url(#bg)"/>
-    <circle class="float" cx="1070" cy="45" r="155" fill="#c084fc" opacity="0.14"/>
-    <circle class="float late" cx="775" cy="360" r="140" fill="#60a5fa" opacity="0.12"/>
-    <circle class="float late" cx="45" cy="25" r="95" fill="#fb7185" opacity="0.12"/>
-    <g stroke="#c084fc" stroke-opacity="0.06" stroke-width="1">
-      <line x1="0" y1="90" x2="1200" y2="90"/>
-      <line x1="0" y1="270" x2="1200" y2="270"/>
-      <line x1="830" y1="0" x2="830" y2="360"/>
+
+  <g clip-path="url(#slateClip)">
+    <rect width="1200" height="360" fill="url(#slateBg)"/>
+
+    <!-- Architectural Blueprint Grid -->
+    <g stroke="#334155" stroke-opacity="0.24" stroke-width="1">
+      <line x1="0" y1="60" x2="1200" y2="60"/>
+      <line x1="0" y1="120" x2="1200" y2="120"/>
+      <line x1="0" y1="180" x2="1200" y2="180"/>
+      <line x1="0" y1="240" x2="1200" y2="240"/>
+      <line x1="0" y1="300" x2="1200" y2="300"/>
+      <line x1="200" y1="0" x2="200" y2="360"/>
+      <line x1="400" y1="0" x2="400" y2="360"/>
+      <line x1="600" y1="0" x2="600" y2="360"/>
+      <line x1="800" y1="0" x2="800" y2="360"/>
+      <line x1="1000" y1="0" x2="1000" y2="360"/>
     </g>
-  </g>
-  <text x="72" y="148" font-size="72" font-weight="800" fill="#ffffff" letter-spacing="-1">PREVENT<tspan fill="url(#ink)">-X</tspan></text>
-  <text x="74" y="198" font-size="24" fill="#ddd6fe">Zero-Downtime Virtual Patching &amp; Network Defense Platform.</text>
-  <g font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">
-    <rect x="74" y="238" width="172" height="40" rx="20" fill="#ffffff" opacity="0.11" stroke="#60a5fa" stroke-opacity="0.35"/>
-    <text x="160" y="264">MOD-01 .. MOD-12</text>
-    <rect x="260" y="238" width="188" height="40" rx="20" fill="#ffffff" opacity="0.11" stroke="#c084fc" stroke-opacity="0.35"/>
-    <text x="354" y="264">Nginx Virtual Patch</text>
-    <rect x="462" y="238" width="188" height="40" rx="20" fill="#ffffff" opacity="0.11" stroke="#fb7185" stroke-opacity="0.35"/>
-    <text x="556" y="264">Zero Trust + RBAC</text>
-  </g>
-  <g transform="translate(990 182)">
-    <circle r="100" fill="#ffffff" opacity="0.05"/>
-    <circle class="ring" r="88" fill="none" stroke="url(#ink)" stroke-width="2.5" stroke-dasharray="18 8 4 8" opacity="0.8"/>
-    <g stroke="#c084fc" stroke-opacity="0.5" stroke-width="2.5">
-      <line x1="-54" y1="-34" x2="0" y2="0"/>
-      <line x1="-54" y1="34" x2="0" y2="0"/>
-      <line x1="0" y1="0" x2="56" y2="-28"/>
-      <line x1="0" y1="0" x2="56" y2="28"/>
-      <line x1="-54" y1="-34" x2="-54" y2="34"/>
+
+    <!-- Left Architectural Sidebar Block -->
+    <rect x="34" y="28" width="420" height="304" rx="16" fill="#0f172a" fill-opacity="0.92" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="56" y="50" width="188" height="24" rx="5" fill="#1e1b4b" stroke="#6366f1" stroke-opacity="0.6"/>
+    <text x="150" y="66" class="mono" font-size="11" font-weight="700" fill="#a5b4fc" text-anchor="middle">ENTERPRISE SOC TOPOLOGY</text>
+
+    <text x="56" y="128" class="sans" font-size="52" font-weight="900" fill="#f8fafc" letter-spacing="-1.2">PREVENT<tspan fill="url(#cyanAccent)">-X</tspan></text>
+    <text x="56" y="160" class="sans" font-size="16" font-weight="500" fill="#94a3b8">Multi-Tenant Attack-Surface, Virtual Patching</text>
+    <text x="56" y="182" class="sans" font-size="16" font-weight="500" fill="#94a3b8">&amp; Active Network Defense Platform</text>
+
+    <!-- Platform Specification Matrix inside Left Block -->
+    <line x1="56" y1="204" x2="430" y2="204" stroke="#334155" stroke-width="1"/>
+    <g class="mono" font-size="11.5" fill="#cbd5e1">
+      <text x="56" y="230"><tspan fill="#22d3ee" font-weight="700">DATA</tspan>  PostgreSQL 16 + 11 Alembic Migrations</text>
+      <text x="56" y="254"><tspan fill="#818cf8" font-weight="700">AUTH</tspan>  Argon2id + JWT + CSRF + Tenant RBAC</text>
+      <text x="56" y="278"><tspan fill="#34d399" font-weight="700">JOBS</tspan>  Redis 7 + Celery 5 + Distributed Locks</text>
+      <text x="56" y="302"><tspan fill="#f59e0b" font-weight="700">EDGE</tspan>  Nginx Virtual Patch + Win netsh Firewall</text>
     </g>
-    <circle class="node" cx="-54" cy="-34" r="9" fill="#fb7185"/>
-    <circle class="node" cx="-54" cy="34" r="9" fill="#f59e0b"/>
-    <circle class="node" cx="56" cy="-28" r="9" fill="#60a5fa"/>
-    <circle class="node" cx="56" cy="28" r="9" fill="#34d399"/>
-    <polygon points="0,-24 22,-12 22,12 0,24 -22,12 -22,-12" fill="#1d1438" stroke="url(#ink)" stroke-width="3.5"/>
-    <rect x="-7" y="-5" width="14" height="11" rx="2.5" fill="#ffffff"/>
-    <path d="M-4 -5 V-9 A4 4 0 0 1 4 -9 V-5" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+
+    <!-- Right Canvas: Interconnected Enterprise Topology -->
+    <circle cx="835" cy="180" r="165" fill="url(#hubHalo)"/>
+
+    <!-- Topology Links -->
+    <g stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2" fill="none">
+      <line x1="835" y1="180" x2="625" y2="82" class="flowDash"/>
+      <line x1="835" y1="180" x2="1045" y2="82" class="flowDash"/>
+      <line x1="835" y1="180" x2="625" y2="278" class="flowDash"/>
+      <line x1="835" y1="180" x2="1045" y2="278" class="flowDash"/>
+      <line x1="835" y1="180" x2="835" y2="306" class="flowDash"/>
+      <!-- Cross-node mesh lines -->
+      <line x1="625" y1="82" x2="1045" y2="82" stroke="#6366f1" stroke-opacity="0.3"/>
+      <line x1="625" y1="82" x2="625" y2="278" stroke="#6366f1" stroke-opacity="0.3"/>
+      <line x1="1045" y1="82" x2="1045" y2="278" stroke="#6366f1" stroke-opacity="0.3"/>
+    </g>
+
+    <!-- Central Core Node -->
+    <g class="nodeGlow">
+      <polygon points="835,134 892,162 892,202 835,230 778,202 778,162" fill="#0f172a" stroke="url(#cyanAccent)" stroke-width="2.5"/>
+      <text x="835" y="176" class="mono" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">CORE SOC</text>
+      <text x="835" y="195" class="mono" font-size="10.5" fill="#67e8f9" text-anchor="middle">MOD-01 .. MOD-12</text>
+    </g>
+
+    <!-- Node 1: RBAC / Orgs (Top Left) -->
+    <g transform="translate(520 42)">
+      <rect width="210" height="72" rx="12" fill="#111827" stroke="#6366f1" stroke-width="1.8"/>
+      <circle cx="22" cy="24" r="6" fill="#818cf8"/>
+      <text x="36" y="29" class="sans" font-size="14" font-weight="700" fill="#eef2ff">RBAC / Orgs</text>
+      <text x="18" y="52" class="mono" font-size="11" fill="#a5b4fc">Tenant Isolation &amp; Audit</text>
+    </g>
+
+    <!-- Node 2: Attack Paths (Top Right) -->
+    <g transform="translate(940 42)">
+      <rect width="210" height="72" rx="12" fill="#111827" stroke="#06b6d4" stroke-width="1.8"/>
+      <circle cx="22" cy="24" r="6" fill="#22d3ee"/>
+      <text x="36" y="29" class="sans" font-size="14" font-weight="700" fill="#ecfeff">Attack Paths</text>
+      <text x="18" y="52" class="mono" font-size="11" fill="#67e8f9">Asset DAG &amp; MITRE Map</text>
+    </g>
+
+    <!-- Node 3: Honeypot Trap (Bottom Left) -->
+    <g transform="translate(520 246)">
+      <rect width="210" height="72" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+      <circle cx="22" cy="24" r="6" fill="#fbbf24"/>
+      <text x="36" y="29" class="sans" font-size="14" font-weight="700" fill="#fffbeb">Honeypot Trap</text>
+      <text x="18" y="52" class="mono" font-size="11" fill="#fcd34d">Decoy Probe Telemetry</text>
+    </g>
+
+    <!-- Node 4: Dynamic Block (Bottom Right) -->
+    <g transform="translate(940 246)">
+      <rect width="210" height="72" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.8"/>
+      <circle cx="22" cy="24" r="6" fill="#f87171"/>
+      <text x="36" y="29" class="sans" font-size="14" font-weight="700" fill="#fef2f2">Dynamic Block</text>
+      <text x="18" y="52" class="mono" font-size="11" fill="#fca5a5">TTL Bans &amp; OS netsh</text>
+    </g>
+
+    <!-- Node 5: GeoIP (Bottom Center) -->
+    <g transform="translate(748 274)">
+      <rect width="174" height="58" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
+      <circle cx="20" cy="22" r="5.5" fill="#34d399"/>
+      <text x="34" y="26" class="sans" font-size="13.5" font-weight="700" fill="#ecfdf5">GeoIP Policy</text>
+      <text x="16" y="45" class="mono" font-size="10.5" fill="#6ee7b7">ISO-3166 &amp; CIDR Rules</text>
+    </g>
   </g>
 </svg>
