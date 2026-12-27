@@ -1,478 +1,248 @@
-# PREVENT-X: Autonomous AI-Era Virtual Patching & Network Defense Platform
+<div align="center">
 
-> **Real-time compensating cyber defense, zero-downtime virtual patching, and active network defense for digital enterprises and Indian SMBs.**
+<img src="assets/banner.svg" alt="PREVENT-X: Zero-Downtime Virtual Patching and Network Defense Platform" width="100%">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/Frontend-React%2018%20%7C%20TypeScript-61dafb.svg)](https://reactjs.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind%20CSS-38bdf8.svg)](https://tailwindcss.com/)
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%2016-336791.svg)](https://www.postgresql.org/)
-[![Redis](https://img.shields.io/badge/Cache%20%26%20Broker-Redis%207-dc382d.svg)](https://redis.io/)
-[![Celery](https://img.shields.io/badge/Tasks-Celery%205-37814A.svg)](https://docs.celeryq.dev/)
-[![Tests](https://img.shields.io/badge/Tests-200%2B%20Passing-brightgreen.svg)](#-running-tests)
+<br>
 
----
+**An autonomous, multi-tenant Virtual Patching and Active Network Defense platform for zero-downtime edge protection.**
 
-## 📌 Table of Contents
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-18.2_%2B_TS-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=for-the-badge&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-7_%2B_Celery_5-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-197_Tests-22C55E?style=for-the-badge&logo=pytest&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-EAB308?style=for-the-badge)
 
-1. [Overview](#-overview)
-2. [Why PREVENT-X?](#-why-prevent-x)
-3. [Key Capabilities](#-key-capabilities)
-   - [12 Core Security Modules (MOD-01 to MOD-12)](#-12-core-security-modules-mod-01-to-mod-12)
-   - [Advanced Network Defense Layer (9 Capabilities)](#-advanced-network-defense-layer-9-capabilities)
-4. [Architecture Flow](#-architecture-flow)
-5. [Tech Stack](#-tech-stack)
-6. [Prerequisites](#-prerequisites)
-7. [Quick Start (One-Click)](#-quick-start-one-click)
-8. [Manual Setup Guide](#-manual-setup-guide)
-9. [How to Use PREVENT-X (Step-by-Step)](#-how-to-use-prevent-x-step-by-step)
-10. [Default Login Credentials](#-default-login-credentials)
-11. [Running Tests](#-running-tests)
-12. [Project Structure](#-project-structure)
-13. [Troubleshooting & FAQs](#-troubleshooting--faqs)
-14. [Audit & Verification Reports](#-audit--verification-reports)
-15. [License & Acknowledgments](#-license--acknowledgments)
+[**🚀 Quick Start**](#-quick-start) &nbsp;•&nbsp; [**✨ Features**](#-features) &nbsp;•&nbsp; [**🧩 Architecture**](#-architecture) &nbsp;•&nbsp; [**🧪 Testing & CI**](#-testing--ci)
+
+</div>
 
 ---
 
-## 🌟 Overview
+## 💡 Overview
 
-**PREVENT-X** is an autonomous, tenant-isolated, zero-downtime cyber defense, virtual patching, and network resilience platform.
+Internet-facing SMB applications face automated exploit traffic immediately after vulnerability disclosure, while application code fixes often lag by weeks. **PREVENT-X** closes that exposure window by synthesizing, staging-validating, and hot-deploying compensating virtual patches directly into an edge Nginx reverse proxy with zero application downtime and atomic rollback.
 
-In today's digital landscape, Small and Medium Businesses (SMBs) face an asymmetric threat: automated vulnerability scanners and exploit kits attack internet-facing applications within hours of disclosure, while traditional source-code patching takes **45 to 90 days** due to development backlogs, legacy frameworks, and fear of downtime.
+Alongside its **12 Core Security Modules (`MOD-01` to `MOD-12`)**, PREVENT-X includes an **Active Network Defense Layer** (`backend/app/modules/network_defense/`) covering Windows Defender Firewall (`netsh`) integration, Redis TTL IP containment, sliding-window rate limiting, recursive payload deobfuscation, 10 deep threat detectors, traffic replay verification, decoy honeypots, offline GeoIP policies, and an explainable 16-feature Random Forest classifier.
 
-**PREVENT-X solves this gap**: Instead of waiting weeks to rewrite application code, PREVENT-X synthesizes, tests, and deploys **compensating virtual patches** directly into an edge reverse proxy (such as Nginx) in seconds. Malicious exploit payloads (SQLi, XSS, Path Traversal, SSRF, Command Injection) are intercepted and blocked at the perimeter without requiring any changes to the underlying application.
-
-Furthermore, PREVENT-X features an **Advanced Network Defense & Detection Layer** inspired by enterprise-grade defense systems, providing host firewall orchestration, dynamic IP bans, sliding-window rate limiters, multi-pass payload decoders, decoy honeypots, offline GeoIP filtering, and explainable ML traffic classification.
-
----
-
-## 💡 Why PREVENT-X?
-
-* ⚡ **Immediate Remediation**: Neutralize critical vulnerabilities in seconds rather than waiting months for developer patches.
-* 🛡️ **Zero Application Downtime**: Deploys hot configuration rules to the reverse proxy with zero restart disruption.
-* 🔍 **Evidence-Backed Attack Paths**: Visualizes multi-hop attack graphs (DAGs) linking external assets to internal crown jewels.
-* 🤖 **Autonomous Validation & Safe Rollback**: Validates patches in staging with non-destructive payloads and provides one-click atomic rollback backed by PostgreSQL advisory locks.
-* 🪤 **Honeypot Decoy Tripwires**: Lures reconnaissance bots to high-fidelity fake endpoints (`/wp-admin`, `/.env`) and logs immediate incident IOCs.
-* 🧱 **Host Firewall & Dynamic IP Bans**: Integrates with Windows Defender Firewall (`netsh`) and Redis TTL for automatic containment of malicious IPs.
-* 🔐 **Multi-Tenant & Role-Based**: Full data isolation per organization with granular RBAC permissions.
-* 🇮🇳 **Aligned with Indian Cybersecurity Standards**: Incorporates telemetry and incident logging practices aligned with CERT-In guidelines and DPDP technical safeguards.
+> [!TIP]
+> On Windows, `start.bat` (via `start.ps1`) orchestrates all 7 local lab services in strict dependency order — PostgreSQL (`:54320`), Redis (`:6379`), Upstream App (`:8086`), Nginx WAF Proxy (`:8085`), Celery Worker, FastAPI Backend (`:8002`), and React Frontend (`:5173`).
 
 ---
 
-## 🧩 Key Capabilities
+## 🧭 Edge Protection & Virtual Patching Flow
 
-### 🛡️ 12 Core Security Modules (MOD-01 to MOD-12)
-
-| Module ID | Module Name | What It Does |
-| :--- | :--- | :--- |
-| **MOD-01** | **Attack Surface Intelligence** | Discovers open ports, subdomains, TLS certificates, and HTTP headers with connection-level socket pinning (`SafePinningBackend`) to prevent SSRF and DNS rebinding. |
-| **MOD-02** | **Vulnerability Mapping Engine** | Correlates discovered services with NVD CVEs, CISA KEV (Known Exploited Vulnerabilities), and EPSS exploit probability scores. |
-| **MOD-03** | **Attack Path & Graph Engine** | Uses NetworkX to construct multi-hop Directed Acyclic Graphs (DAGs) mapping realistic attack vectors to MITRE ATT&CK techniques (e.g., T1190). |
-| **MOD-04** | **Zero Trust Security Engine** | Continuously evaluates asset health across identity, network exposure, and vulnerability posture to compute real-time trust scores. |
-| **MOD-05** | **AI Threat Intelligence** | Ingests threat feeds, tracks active CVE exploitation, and forecasts emerging risk scores. |
-| **MOD-06** | **Proactive Hardening Engine** | Compiles security headers (CSP, HSTS, X-Frame-Options) and rate-limiting profiles. |
-| **MOD-07** | **Behavioral Anomaly Engine** | Detects zero-day anomalies and unexpected payload spikes using Z-score statistical baseline analysis. |
-| **MOD-08** | **Intelligent Virtual Patch Compiler** | Synthesizes deterministic regex rules and URI filters into native Nginx configuration blocks with automatic syntax verification (`nginx -t`). |
-| **MOD-09** | **Real-Time Traffic Monitor** | Ingests edge proxy logs, tracks WAF block events, and streams real-time telemetry to the dashboard via Server-Sent Events (SSE). |
-| **MOD-10** | **Automated Security Validation** | Executes automated non-destructive test probes (SQLi, XSS, Path Traversal) to verify patch effectiveness before production deployment. |
-| **MOD-11** | **Response & Reliable Rollback** | Manages distributed deployment locks (PostgreSQL advisory locks) and provides instant SHA-256 verified rollback. |
-| **MOD-12** | **Centralized SMB Security Center** | Delivers an executive posture score (0–100), incident management, attack path visualization, and audit trails. |
-
----
-
-### 🌐 Advanced Network Defense Layer (9 Capabilities)
-
-Accessible directly in the portal under **Network Defense** (`/network-defense`):
-
-1. **Windows Defender Firewall Integration**: Manages host firewall rules via `netsh.exe advfirewall firewall` with honest elevation reporting and loopback safety guards.
-2. **Dynamic IP Blocking**: Enforces temporary and permanent IP bans via Redis TTL, automated unblocking, and CIDR safety protections.
-3. **Advanced Rate Limiting**: Multi-dimensional token-bucket and sliding-window Redis ZSET rate limiters across IPs, endpoints, and tenant boundaries.
-4. **Multi-Pass Payload Normalization**: Recursive deobfuscator that decodes double URL encoding, hex escapes, unicode escapes, HTML entities, and base64 payloads to defeat WAF evasion techniques.
-5. **10 Advanced Threat Detectors**: Deep inspection for SSRF, XXE, SSTI, NoSQL Injection, LDAP Injection, Open Redirects, HTTP Request Smuggling, GraphQL abuse, Mass Assignment, and JWT tampering.
-6. **Traffic Replay & Differential Validation**: Replays benign and exploit traffic against candidate patches to ensure a **0% False Positive (FP) rate**.
-7. **Honeypot Decoy Tripwires**: Realistic tripwires (`/wp-admin/*`, `/.env`, `/id_rsa`) that capture reconnaissance probes and create instant security incidents.
-8. **Offline GeoIP Policy Engine**: Country-level traffic filtering with CIDR partner exceptions without requiring external network lookups.
-9. **Explainable ML Traffic Classifier**: 16-feature Random Forest ensemble operating in advisory mode with explainable feature importance scoring.
-
----
-
-## 🏗️ Architecture Flow
-
-```
-                      [ External Web Traffic / Attackers ]
-                                      │
-                                      ▼
-                      ┌─────────────────────────────────┐
-                      │    Nginx Reverse Proxy & WAF    │
-                      │  (MOD-08 / MOD-09 / MOD-10)     │
-                      └───────────────┬─────────────────┘
-                                      │
-                 ┌────────────────────┴────────────────────┐
-                 │                                         │
-        [ Exploit Detected ]                      [ Legitimate Traffic ]
-                 │                                         │
-                 ▼ (403 Blocked)                           ▼ (200 OK)
-         Edge Log Stream                         Upstream Web Application
-                 │                                (e.g. Payment Gateway)
-                 ▼
-     ┌─────────────────────────────────────────────────────────────┐
-     │                   PREVENT-X Core Platform                   │
-     │                                                             │
-     │  • FastAPI REST & SSE Services (Port 8002)                  │
-     │  • Celery Workers & Redis Broker (Port 6379)                │
-     │  • Attack Surface Discovery (MOD-01)                        │
-     │  • Vulnerability & Threat Mapping (MOD-02 & MOD-05)         │
-     │  • Attack Path DAG Graph Engine (MOD-03)                    │
-     │  • Zero Trust Policy Engine (MOD-04)                        │
-     │  • Patch Synthesis & Staging Validator (MOD-08 & MOD-10)    │
-     │  • Network Defense & Detection Layer (AdvDef A-I)           │
-     │  • Rollback & Distributed Locking (MOD-11)                  │
-     │  • PostgreSQL Multi-Tenant Database (Port 54320)            │
-     └──────────────────────────────┬──────────────────────────────┘
-                                    │
-                                    ▼
-                     ┌─────────────────────────────┐
-                     │  React 18 Executive Portal  │
-                     │    http://localhost:5173    │
-                     └─────────────────────────────┘
+```mermaid
+flowchart LR
+    A(["🌐 External Traffic"]) --> B(["🛡️ Nginx Edge Proxy<br/>Virtual Patch Rules :8085"])
+    B --> C(["🔓 Multi-Pass Normalizer<br/>& 10 Threat Detectors"])
+    C --> D(["⏱️ Redis Rate Limit<br/>GeoIP & Honeypots"])
+    D --> E(["🤖 16-Feature ML<br/>& Zero-Trust Engine"])
+    E -->|"Exploit / Ban"| F(["🚫 HTTP 403 + Firewall<br/>netsh & Redis TTL"])
+    E -->|"Verified Clean"| G(["🖥️ Upstream App :8086<br/>+ SSE Telemetry :8002"])
+    classDef blue fill:#2563eb,stroke:#93c5fd,color:#fff
+    classDef amber fill:#d97706,stroke:#fcd34d,color:#fff
+    classDef violet fill:#7c3aed,stroke:#c4b5fd,color:#fff
+    classDef red fill:#dc2626,stroke:#fca5a5,color:#fff
+    classDef teal fill:#0f766e,stroke:#5eead4,color:#fff
+    class A,B blue
+    class C,D amber
+    class E violet
+    class F red
+    class G teal
 ```
 
 ---
 
-## 💻 Tech Stack
+## ✨ Features
 
-### **Backend & Asynchronous Processing**
-* **Runtime**: Python 3.10+
-* **Framework**: FastAPI (high-throughput asynchronous ASGI)
-* **ORM & Database**: SQLAlchemy 2.0 with PostgreSQL 16
-* **Database Migrations**: Alembic
-* **Task Queue & Cache**: Celery 5.x & Redis 7
-* **Security & Crypto**: Argon2id password hashing, PyJWT, Cryptography, socket-pinning
+### 🧩 12 Core Security Modules (`MOD-01` – `MOD-12`)
 
-### **Frontend & Visualizations**
-* **Library**: React 18 with TypeScript 5
-* **Build Tool**: Vite
-* **Styling**: Tailwind CSS (Dark Navy cybersecurity theme)
-* **Routing**: React Router v6 with protected session guards
-* **Icons & UI**: Lucide React
-* **Graphs**: Interactive SVG & HTML5 Canvas DAG visualizer
+| Module | Name | Core Responsibility |
+| :-: | --- | --- |
+| **MOD-01** | **Attack Surface Intelligence** | CT log, DNS, RDAP & CNAME discovery (`attack_surface/`) with SSRF socket-pinning protection |
+| **MOD-02** | **Vulnerability Mapping** | CPE matching, vulnerability feed ingestion, and deterministic risk scoring (`vulnerability/`) |
+| **MOD-03** | **Attack Path Analysis** | NetworkX DAG attack graph engine, MITRE ATT&CK mapper, and remediation guidance (`attack_path/`) |
+| **MOD-04** | **Zero Trust Security** | Continuous asset trust evaluation, anomaly scoring, and automated trust response (`zero_trust/`) |
+| **MOD-05** | **AI Threat Intelligence** | Threat intel tracking and emerging exposure correlation (`zero_trust/threat_intel_engine.py`) |
+| **MOD-06** | **Proactive Security Hardening** | Security header synthesis, rate-limit profiles, and edge hardening policies |
+| **MOD-07** | **Zero-Day & Unknown Threat** | Behavioral anomaly scoring and outlier flagging (`zero_trust/anomaly_engine.py`) |
+| **MOD-08** | **Intelligent Virtual Patching** | Nginx virtual-patch rule generation, compilation (`waf_compiler.py`), and proxy reload |
+| **MOD-09** | **Real-Time Traffic Monitoring** | Edge log parsing, correlation engine, log sanitization, and live SSE streaming (`monitoring/`) |
+| **MOD-10** | **Automated Security Validation** | Non-destructive exploit probe test suite verifying patches in staging (`security_validation/`) |
+| **MOD-11** | **Response & Reliable Rollback** | Distributed lock coordination (`distributed_lock.py`) and one-click rollback (`rollback_orchestrator.py`) |
+| **MOD-12** | **Centralized SMB Security Center** | Multi-tenant posture overview, incident tracking, RBAC, and audit trails |
 
-### **Edge & Testing**
-* **Edge Proxy**: Nginx 1.26+
-* **Testing Suites**: Pytest (200+ tests), Vitest (50+ component tests)
+### 🌐 Active Network Defense & Platform Engineering
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### 🔎 10 Deep Detectors & Deobfuscation
+`network_defense/detection/engine.py` & `normalization/normalizer.py` decode recursive URL/hex/unicode/HTML/Base64 evasion and detect **SSRF**, **XXE**, **SSTI**, **NoSQLi**, **LDAPi**, **Open Redirect**, **HTTP Smuggling**, **GraphQL Abuse**, **Mass Assignment**, and **JWT None/Tampering**.
+
+</td>
+<td width="50%" valign="top">
+
+#### 🧱 Host Firewall & Redis Containment
+`network_defense/firewall/executor.py` orchestrates Windows Defender Firewall (`netsh advfirewall`) rules safely, paired with Redis TTL IP bans (`blocking/service.py`) and sliding-window rate limits (`rate_limiting/limiter.py`).
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### 🪤 Honeypots, GeoIP & ML Classifier
+`honeypot/service.py` captures reconnaissance on decoy routes, `geoip/service.py` applies offline country/CIDR policies, and `ml/classifier.py` evaluates 16 extracted traffic features with explainable importance.
+
+</td>
+<td width="50%" valign="top">
+
+#### 🔐 Multi-Tenant Security & Migrations
+Argon2id password hashing (`argon2-cffi`), JWT session lifecycle, CSRF protection (`csrf_middleware.py`), security headers, tenant-scoped repositories, and 11 Alembic migrations (`backend/migrations/versions/`).
+
+</td>
+</tr>
+</table>
 
 ---
 
-## ⚙️ Prerequisites
+## 🚀 Quick Start
 
-1. **Python 3.10 or higher** ([Download Python](https://www.python.org/downloads/))
-2. **Node.js 18 or higher & npm** ([Download Node.js](https://nodejs.org/))
-3. **PostgreSQL 16** (or use the embedded/docker instance)
-4. **Redis 7** (or use the embedded/docker instance)
-5. **Git** ([Download Git](https://git-scm.com/))
+### 1️⃣ Prerequisites
+- **Python 3.10+** & **Node.js 18+ / npm**
+- **PostgreSQL 16** & **Redis 7** (or use Docker Compose / the local Windows lab orchestrator)
 
----
+### 2️⃣ Launch
 
-## 🚀 Quick Start (One-Click)
-
-On Windows, PREVENT-X includes a single automated launcher batch script:
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/yogeshscore442/Prevent-X.git
-cd Prevent-X
-```
-
-### 2. Copy the Environment Template
-```bash
+**🪟 Windows, one-click 7-service lab:**
+```powershell
 copy .env.example .env
+.\start.bat
+# Or in PowerShell: .\start.ps1
 ```
+To verify lab health or shut down cleanly: `.\scripts\check_lab.ps1` and `.\scripts\stop_lab.ps1`.
 
-### 3. Launch All Services (Windows)
-Double-click `start.bat` or run:
-```cmd
-start.bat
-```
-*(Or in PowerShell: `.\start.ps1`)*
+> [!CAUTION]
+> Review `.env.example` and rotate `SECRET_KEY`, `BOOTSTRAP_TOKEN`, and initial administrator credentials (`scripts/bootstrap_admin.py` / `scripts/rotate_admin_credential.py`) before exposing any instance outside local development.
 
-**What `start.bat` automatically does:**
-1. Verifies the Python `.venv` and creates it if missing.
-2. Installs backend dependencies from `requirements.txt`.
-3. Installs frontend dependencies (`npm install`).
-4. Checks and starts PostgreSQL (port `54320`) and Redis (port `6379`).
-5. Executes Alembic database migrations.
-6. Bootstraps the default Administrator account.
-7. Starts Celery background workers.
-8. Starts the FastAPI backend on port `8002`.
-9. Starts the Vite frontend on port `5173`.
-10. Displays your local URL and LAN/Wi-Fi network access URL.
-11. Automatically launches `http://localhost:5173` in your browser!
+<details>
+<summary><b>🐧 🍎 Manual & Docker Compose setup</b></summary>
 
-### 4. Stopping the Services
-To gracefully stop all background services, run:
-```cmd
-stop.bat
-```
-*(Or in PowerShell: `.\stop.ps1`)*
+<br>
 
----
-
-## 🛠️ Manual Setup Guide
-
-If you prefer running services manually or are on Linux/macOS:
-
-### Step 1: Backend Setup
+**Manual multi-terminal setup:**
 ```bash
-# 1. Create and activate a Python virtual environment
-python -m venv .venv
-source .venv/bin/activate      # Linux/macOS
-# or: .\.venv\Scripts\activate # Windows PowerShell
-
-# 2. Install dependencies
-pip install -r backend/requirements.txt
-
-# 3. Configure environment
+git clone https://github.com/mxcro-exe/IDS-ADVANCE.git
+cd IDS-ADVANCE
 cp .env.example .env
 
-# 4. Run database migrations
-cd backend
-python -m alembic upgrade head
-cd ..
-
-# 5. Bootstrap default administrator
+# 1. Backend & migrations
+python -m venv .venv
+# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
+pip install -r backend/requirements.txt
+cd backend && python -m alembic upgrade head && cd ..
 python scripts/bootstrap_admin.py
-
-# 6. Start the API server
 uvicorn backend.app.main:app --host 0.0.0.0 --port 8002 --reload
-```
 
-### Step 2: Start Celery Worker
-In a separate terminal (with `.venv` active):
-```bash
+# 2. Celery worker (separate terminal)
 celery -A backend.app.workers.celery_app worker --loglevel=info -P solo
+
+# 3. Frontend SPA (separate terminal, :5173)
+npm --prefix frontend install
+npm --prefix frontend run dev
 ```
 
-### Step 3: Frontend Setup
-In a third terminal:
+**Docker Compose (PostgreSQL + Redis + FastAPI + Celery + React + Nginx on `:80`):**
 ```bash
-cd frontend
-npm install
-npm run dev
+docker-compose up -d --build
 ```
 
-Open your browser at **`http://localhost:5173`**.
+</details>
 
 ---
 
-## 📖 How to Use PREVENT-X (Step-by-Step)
+## 🧩 Architecture
 
-Here is a practical walkthrough of the end-to-end security workflow:
-
-### Step 1: Sign In
-* Navigate to `http://localhost:5173`.
-* Enter the administrator credentials (see [Default Login Credentials](#-default-login-credentials)).
-* You will land on the **Executive Security Center** showing the overall organization Posture Score (0–100), active alerts, and incident trends.
-
-### Step 2: Register Digital Assets
-* Go to **Asset Management** (`/assets`).
-* Add your web applications, APIs, or microservices (e.g., `Payment Gateway API` at `127.0.0.1:8086`).
-* Assign business criticality (`CRITICAL`, `HIGH`, `MEDIUM`, or `LOW`).
-
-### Step 3: Run Attack Surface Discovery
-* Go to **Attack Surface Intelligence** (`/attack-surface`).
-* Click **Run Controlled Discovery**.
-* PREVENT-X performs safe, socket-pinned network probing to detect open ports, active services, TLS certificates, and HTTP response headers without risking SSRF.
-
-### Step 4: Review Vulnerability Mappings
-* Go to **Vulnerabilities** (`/vulnerabilities`).
-* Review identified weaknesses (e.g., `CWE-89 SQL Injection` or `CWE-79 Cross-Site Scripting`).
-* Inspect severity ratings, EPSS exploit likelihood scores, and CISA KEV tags.
-
-### Step 5: Explore the Attack Path Graph
-* Go to **Attack Paths** (`/attack-paths`).
-* PREVENT-X automatically computes multi-hop Directed Acyclic Graphs (DAGs) linking exposed endpoints through vulnerable parameters to high-value internal assets.
-* See the exact MITRE ATT&CK technique (e.g. `T1190: Exploit Public-Facing Application`) and the recommended virtual patch strategy.
-
-### Step 6: Synthesize & Validate a Virtual Patch
-* Go to **Virtual Patching** (`/virtual-patches`).
-* Select a vulnerability and click **Synthesize Virtual Patch**.
-* PREVENT-X generates an Nginx rule designed to inspect and reject matching exploit payloads.
-* Click **Validate in Staging**: automated non-destructive test probes run to ensure the patch effectively blocks exploits without breaking normal user traffic.
-
-### Step 7: Deploy with Human Authorization
-* Click **Deploy Patch**.
-* PREVENT-X acquires a distributed PostgreSQL lock, verifies Nginx configuration syntax with `nginx -t`, and reloads the proxy with zero downtime.
-
-### Step 8: Network Defense & Threat Countermeasures
-* Go to **Network Defense** (`/network-defense`).
-* **Firewall Rules**: Inspect Windows Defender host rules and active status.
-* **Dynamic IP Bans**: Review blocked threat IPs, trigger temporary bans, or approve analyst overrides.
-* **Payload Normalizer**: Test obfuscated payloads (e.g. double URL encoded, unicode escapes) to see them normalized in real time.
-* **Honeypot Decoys**: Inspect active decoy traps (`/.env`, `/wp-admin`) and live probe alerts.
-* **ML Classifier**: Run explainable anomaly classification on suspicious request parameters.
-
-### Step 9: Monitor Live Traffic & Real-Time Alerts
-* Go to **Monitoring** (`/monitoring`) and **Incidents**.
-* PREVENT-X streams live proxy event logs and alerts. When an attacker sends an exploit payload (e.g. `' OR '1'='1`), Nginx responds with `403 Forbidden`, and an alert is instantly broadcast to the dashboard.
-
-### Step 10: Atomic Rollback (If Ever Needed)
-* If a patch needs to be revoked, click **Rollback Patch** in the Virtual Patching tab.
-* PREVENT-X reverts to the previous verified SHA-256 configuration snapshot in milliseconds.
-
----
-
-## 🔑 Initial Administrator Provisioning & Access
-
-| Role | Email | Password | Access Level |
-| :--- | :--- | :--- | :--- |
-| **System Super Administrator** | `admin@preventx.internal` | Provisioned via `INITIAL_ADMIN_PASSWORD` or generated securely during initial bootstrap (`.admin_credential.local`) | Full global platform administration across all tenants |
-| **Demo Tenant Administrator** | `admin@alphafintech.in` | Provided in isolated test environment / tenant seed fixtures | Complete tenant-level control (Asset management, patch deployment) |
-
-> ⚠️ *Security Best Practice: PREVENT-X generates cryptographically strong random credentials during initial bootstrap when no environment override is provided. Rotate administrator credentials regularly via the administrative CLI (`scripts/rotate_admin_credential.py`) or profile security settings.*
-
----
-
-## 🧪 Running Tests
-
-PREVENT-X features comprehensive automated test coverage across all layers.
-
-### 1. Run Complete Backend Test Suite (200 Tests)
-```powershell
-.\.venv\Scripts\python.exe -m pytest backend/tests -v
+```mermaid
+flowchart LR
+    UI["🖥️ React 18 SPA<br/>frontend/ :5173"] <-->|"Cookie / Bearer + CSRF<br/>REST & SSE"| API["⚡ FastAPI Backend<br/>22 v1 Routers :8002"]
+    API <--> CORE["🛡️ 12 Core Modules<br/>+ Network Defense Layer"]
+    API <--> CEL["⚙️ Celery 5 Workers<br/>& Distributed Locks"]
+    API -->|"Nginx Rules & Reload"| EDGE["🌐 Nginx Edge Proxy<br/>:8085 -> Upstream :8086"]
+    API <--> PG["🐘 PostgreSQL 16<br/>11 Alembic Migrations"]
+    CEL <--> RD["🔴 Redis 7<br/>Cache, Rate Limit, Broker"]
+    classDef ui fill:#2563eb,stroke:#93c5fd,color:#fff
+    classDef core fill:#7c3aed,stroke:#c4b5fd,color:#fff
+    classDef sec fill:#d97706,stroke:#fcd34d,color:#fff
+    classDef ext fill:#0f766e,stroke:#5eead4,color:#fff
+    class UI,API ui
+    class CORE,CEL core
+    class EDGE sec
+    class PG,RD ext
 ```
 
-### 2. Run Firewall & Honeypot Tests Specifically
-```powershell
-.\.venv\Scripts\python.exe -m pytest backend/tests/test_firewall_integration.py backend/tests/test_honeypot_detection.py -v
-```
+<details>
+<summary><b>📁 Project Structure</b></summary>
 
-### 3. Run Frontend Component Tests (53 Tests)
-```bash
-cd frontend
-npm test
-```
+<br>
 
-### 4. Production Build Verification
-```bash
-cd frontend
-npm run build
-```
-
----
-
-## 📁 Project Structure
-
-```
-PREVENT-X/
+```text
+IDS-ADVANCE/
 ├── backend/
-│   ├── alembic.ini                   # Alembic configuration
-│   ├── requirements.txt              # Pinned Python dependencies
+│   ├── alembic.ini                # Alembic configuration
+│   ├── requirements.txt           # Pinned FastAPI, SQLAlchemy, Celery, Redis, Argon2 deps
 │   ├── app/
-│   │   ├── main.py                   # FastAPI application entrypoint
-│   │   ├── api/v1/                   # REST API routes (auth, assets, patches, firewall, etc.)
-│   │   ├── core/                     # Configuration settings, logging, exceptions
-│   │   ├── database/                 # SQLAlchemy database session & engine
-│   │   ├── models/                   # Database ORM entities
-│   │   ├── schemas/                  # Pydantic data schemas
-│   │   ├── repositories/             # Tenant-scoped data access repositories
-│   │   ├── services/                 # Core domain business logic
-│   │   ├── security/                 # Argon2id, JWT, and permission guards
-│   │   ├── workers/                  # Celery application and task definitions
-│   │   └── modules/                  # 12 Core Engines + Network Defense
-│   │       ├── attack_surface/       # MOD-01: Asset discovery & port scanning
-│   │       ├── vulnerability/        # MOD-02: CVE/CWE weakness mapping
-│   │       ├── attack_path/          # MOD-03: Attack graph traversal (DAG)
-│   │       ├── zero_trust/           # MOD-04: Continuous trust scoring
-│   │       ├── virtual_patch/        # MOD-08: Nginx patch compiler
-│   │       ├── monitoring/           # MOD-09: Log ingestion & SSE streaming
-│   │       ├── security_validation/  # MOD-10: Automated staging validation
-│   │       └── network_defense/      # Advanced Network Defense Subsystem
-│   │           ├── firewall/         # Windows Defender netsh integration
-│   │           ├── blocking/         # Dynamic IP ban engine
-│   │           ├── rate_limiting/    # Sliding-window & token bucket limiter
-│   │           ├── normalization/    # Recursive multi-pass payload decoder
-│   │           ├── detection/        # 10 Advanced Threat Detectors (SSRF, XXE, etc.)
-│   │           ├── replay/           # Traffic replay & FP rate verification
-│   │           ├── honeypot/         # Decoy tripwire simulation & alerts
-│   │           ├── geoip/            # Offline GeoIP policy engine
-│   │           └── ml/               # 16-feature Random Forest classifier
-│   ├── migrations/                   # Database version migration scripts
-│   └── tests/                        # Comprehensive Pytest test suites (200 tests)
+│   │   ├── main.py                # FastAPI entrypoint, CSRF/rate-limit/security-header middleware
+│   │   ├── api/v1/                # router.py + 22 v1 endpoint modules
+│   │   ├── core/                  # config, distributed_lock, exceptions, logging
+│   │   ├── database/              # SQLAlchemy base, GUID type, session
+│   │   ├── integrations/          # redis_client.py
+│   │   ├── middleware/            # csrf_middleware, rate_limit_middleware, security_headers
+│   │   ├── models/ & schemas/     # ORM models & Pydantic schemas
+│   │   ├── repositories/ & services/
+│   │   ├── security/              # argon2 passwords, JWT tokens, permissions, CSRF, rate limiter
+│   │   ├── workers/               # celery_app.py & background tasks
+│   │   └── modules/               # definitions.py (MOD-01..12) + attack_surface, vulnerability,
+│   │                              # attack_path, zero_trust, virtual_patch, monitoring,
+│   │                              # security_validation, network_defense/
+│   ├── migrations/versions/       # 001_initial_schema .. 011_monitoring_security_center
+│   └── tests/                     # 29 pytest modules (197 tests)
 ├── frontend/
-│   ├── package.json                  # Frontend dependencies
-│   ├── vite.config.ts                # Vite bundler configuration & proxy
-│   ├── tailwind.config.js            # Dark Navy cybersecurity design system
-│   └── src/
-│       ├── main.tsx                  # React entrypoint
-│       ├── contexts/                 # AuthContext and tenant state
-│       ├── pages/                    # UI Pages (Dashboard, Assets, Patches, Network Defense, etc.)
-│       ├── components/               # Reusable UI widgets and navigation
-│       ├── services/                 # Axios API clients with CSRF protection
-│       └── types/                    # TypeScript interfaces
-├── docs/                             # Architecture diagrams, specifications & demo guide
-│   ├── DEMO_GUIDE.md                 # Step-by-step 15-minute evaluation guide
-│   ├── DEPLOYMENT_GUIDE.md           # Production deployment instructions
-│   └── PREVENT_X_FINAL_PROJECT_REPORT.md  # Comprehensive engineering report
-├── PREVENT_X_FULL_SYSTEM_INTEGRATION_AUDIT.md # Full project audit report
-├── scripts/                          # Utility & automation scripts
-│   ├── bootstrap_admin.py            # Root admin initialization script
-│   ├── audit_execution.py            # Automated health & audit runner
-│   ├── run_backend.bat               # Backend startup script
-│   ├── run_frontend.bat              # Frontend startup script
-│   └── run_worker.bat                # Celery worker startup script
-├── start.bat                         # One-click Windows platform launcher (local + Wi-Fi)
-├── start.ps1                         # PowerShell platform launcher
-├── stop.bat                          # One-click platform shutdown
-├── stop.ps1                          # PowerShell shutdown script
-├── docker-compose.yml                # Multi-container orchestration
-├── .env.example                      # Sample environment variables
-├── .gitignore                        # Git ignore rules
-├── LICENSE                           # MIT License
-└── README.md                         # Main project documentation
+│   ├── package.json               # React 18, TypeScript, Vite, Tailwind CSS, Recharts, Vitest
+│   ├── src/pages/                 # 18 SPA pages (Dashboard, AttackSurface, AttackPaths,
+│   │                              # VirtualPatching, SecurityValidation, NetworkDefense, ZeroTrust, ...)
+│   └── tests/                     # 11 Vitest component test suites
+├── infrastructure/                # Dockerfiles, Nginx configs, postgres init.sql, redis.conf
+├── scripts/                       # bootstrap_admin, rotate_admin_credential, start/stop/check_lab
+├── docs/                          # Architecture diagrams, ADRs, deployment & demo guides
+├── .github/workflows/ci.yml       # GitHub Actions CI (Pytest + Vitest + Vite build)
+├── docker-compose.yml             # 6-service containerized stack
+├── start.bat & start.ps1          # One-click Windows 7-service lab orchestrator
+└── LICENSE                        # MIT License
+```
+
+</details>
+
+---
+
+## 🧪 Testing & CI
+
+```bash
+python -m pytest backend/tests -v     # runs all 29 backend test modules (197 tests)
+npm --prefix frontend test            # runs all 11 Vitest frontend suites
+npm --prefix frontend run build       # TypeScript compile + Vite production bundle
+python scripts/audit_execution.py     # automated runtime health & integration audit
 ```
 
 ---
 
-## ❓ Troubleshooting & FAQs
+<div align="center">
 
-### Q: Port 8000 or 8002 is already in use
-**Answer**: Run `stop.bat` to terminate any hanging background processes, or edit `BACKEND_PORT` inside `start.bat` (defaults to `8002`).
+## 📄 License
 
-### Q: Can other devices on my local network access PREVENT-X?
-**Answer**: Yes! When launched with `start.bat`, the script binds to `0.0.0.0` and prints your Wi-Fi/LAN IP address (e.g. `http://192.168.1.X:5173`) so team members or evaluators on the same network can access the portal directly.
+Released under the [MIT License](LICENSE).
 
-### Q: Database connection error on startup
-**Answer**: Make sure PostgreSQL is running on port `54320` (as configured in `.env`). If you are running your own PostgreSQL instance on the default port `5432`, update `DATABASE_URL` in `.env`.
-
-### Q: Redis connection refused
-**Answer**: Ensure Redis is running on port `6379`. You can verify by executing `redis-cli ping` or running `start.bat`, which launches the embedded Redis service.
-
-### Q: How are false positives prevented during virtual patching?
-**Answer**: PREVENT-X runs both a staging validation suite (MOD-10) and differential traffic replay (AdvDef-F) before any patch is deployed to production. Non-destructive probes test both malicious and legitimate benign traffic to ensure legitimate requests are never blocked (0% FP rate).
-
----
-
-## 📊 Audit & Verification Reports
-
-* **Full Integration Audit Report**: [PREVENT_X_FULL_SYSTEM_INTEGRATION_AUDIT.md](PREVENT_X_FULL_SYSTEM_INTEGRATION_AUDIT.md) — Complete 400+ line technical audit verifying all 7 lab services, 12 core engines, 9 network defense capabilities, and 200+ test cases.
-* **Academic Demonstration Guide**: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) — 15-minute reproducible protocol for project reviews and evaluations.
-* **Final Engineering Report**: [docs/PREVENT_X_FINAL_PROJECT_REPORT.md](docs/PREVENT_X_FINAL_PROJECT_REPORT.md) — Comprehensive technical architecture and validation documentation.
-
----
-
-## 📄 License & Acknowledgments
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for complete details.
-
-### Acknowledgments
-* **NASSCOM Applied Research Bridge 2.0** — Problem Statement 5 (PS-05).
-* Developed by **Yogesh** ([@yogeshscore442](https://github.com/yogeshscore442)).
-* Built with open-source tools: FastAPI, React, Tailwind CSS, PostgreSQL, Redis, Celery, and Nginx.
-
----
-
-<p align="center">
-  <b>PREVENT-X</b> — Autonomous, Resilient & Zero-Downtime Cyber Defense for Digital Enterprises.
-</p>
+</div>
